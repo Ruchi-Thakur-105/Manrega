@@ -1,0 +1,211 @@
+
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --primary-color: #0056b3; /* A strong, trustworthy blue */
+  --light-gray-bg: #f4f7f6; /* Light background for the page */
+  --card-bg: #ffffff;
+  --gray-text: #555;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+body {
+  margin: 0;
+  background-color: var(--light-gray-bg);
+  color: #333;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* --- Header --- */
+.header {
+  background: var(--primary-color);
+  color: white;
+  padding: 20px 24px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.header p {
+  margin: 5px 0 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* --- Two Column Layout for Desktop --- */
+.main-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Equal width columns */
+  gap: 32px;
+  align-items: start;
+  min-height: 500px;
+}
+
+/* Left Column (Controls + Dashboard) */
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Selector Box */
+.selector-box {
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+  height: fit-content;
+}
+
+.location-button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: white;
+  background-color: #28a745; /* Green */
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.location-button:hover {
+  background-color: #218838;
+}
+
+.divider {
+  text-align: center;
+  color: var(--gray-text);
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+/* Dashboard box now goes in left column */
+.dashboard-box {
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+}
+
+.dashboard-box h2 {
+  text-align: center;
+  color: var(--primary-color);
+  margin-top: 0;
+  margin-bottom: 5px;
+}
+
+.dashboard-box .sub-header {
+  text-align: center;
+  color: var(--gray-text);
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 1.1rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* Responsive for wider screens */
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Right Column (Image) */
+.image-wrapper {
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  top: 24px; /* Sticky positioning for better UX */
+  min-height: 400px;
+}
+
+.dashboard-image {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+  object-fit: cover;
+}
+
+/* Placeholder styling */
+.placeholder-box {
+  text-align: center;
+  color: var(--gray-text);
+  padding: 20px;
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+}
+
+/* --- Audio Button (from DataCard.jsx) --- */
+.audio-button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  color: var(--primary-color);
+  background-color: #e6f0ff;
+  border: 1px solid #cce0ff;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.audio-button:hover {
+  background-color: #cce0ff;
+}
+
+/* --- Loading Message --- */
+.loading {
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--gray-text);
+  padding: 40px;
+}
+
+/* Responsive: stack vertically on mobile */
+@media (max-width: 768px) {
+  .main-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .image-wrapper {
+    position: static;
+    order: -1; /* Image goes to top on mobile */
+    min-height: 250px;
+  }
+  
+  .dashboard-image {
+    max-width: 300px;
+  }
+}
+
+@media (min-width: 900px) {
+  .main-layout-grid {
+    grid-template-columns: 1.2fr 1fr; /* Slightly more space for left column on larger screens */
+  }
+}
